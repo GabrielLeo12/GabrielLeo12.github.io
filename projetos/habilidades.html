@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habilidades mais pedidas em 10 áreas · Gabriel Leonardelli</title>
+<meta name="description" content="Quais habilidades as empresas mais pedem em cada área? Análise de 18.345 vagas do Indeed Brasil em 10 áreas: Dados, Tecnologia, Finanças, RH, Vendas, Marketing, Operações, Atendimento, Produto e design e Administrativo.">
+<meta property="og:title" content="Habilidades mais pedidas nas vagas do Brasil: 18.345 vagas de 10 áreas">
+<meta property="og:description" content="O que as empresas mais pedem em cada área, com dashboard interativo e vagas reais.">
+<meta property="og:image" content="https://gabrielleo.com.br/img/habilidades-capa.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../projeto.css">
+<style>
+ .areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+ .areas .item h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+ .areas .item h3 small{font:400 13px Inter,sans-serif;color:var(--muted)}
+ .areas ol{margin:6px 0 0;padding-left:20px;color:var(--muted);font-size:15px}
+ .areas ol li{margin:3px 0}
+ .areas ol b{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body style="--c:light-dark(#0e7c86,#3fc1c9)">
+
+<nav><div class="wrap">
+ <a class="brand" href="../index.html">Gabriel Leonardelli<span>.</span></a>
+ <a class="l" href="../index.html#projetos">← Todos os projetos</a>
+ <a class="l" href="../index.html#contato">Contato</a>
+</div></nav>
+
+<header class="band"><div class="wrap">
+ <span class="tag">10 áreas · Indeed Brasil · Python</span>
+ <h1>Quais habilidades as empresas mais pedem em cada área?</h1>
+ <p class="lede">Analisei 18.345 vagas de 10 áreas diferentes para descobrir o que o mercado brasileiro pede de verdade: a habilidade nº 1 de cada profissão, o que aparece em todas as áreas e onde a IA já chegou.</p>
+ <div class="meta">
+  <div><b>Dados</b>18.345 vagas de 7.848 empresas no Indeed Brasil</div>
+  <div><b>Período</b>Ago a nov/2026</div>
+  <div><b>Ferramentas</b>Python · pandas · Regex · matplotlib</div>
+ </div>
+ <div class="kpis">
+  <div class="kpi"><b>31%</b><span>das vagas pedem Excel: a habilidade mais pedida do Brasil, somando todas as áreas</span></div>
+  <div class="kpi"><b>11% × 6%</b><span>IA já aparece em quase o dobro de vagas que Python</span></div>
+  <div class="kpi"><b>35%</b><span>das vagas de Produto e design pedem IA, mais que as de Dados (33%)</span></div>
+  <div class="kpi"><b>17%</b><span>das vagas de Operações pedem Power BI: a ferramenta saiu da área de dados</span></div>
+ </div>
+ <div class="cta"><a class="btn p" href="#explorar">Explorar o dashboard interativo ↓</a></div>
+</div></header>
+
+<main>
+<section class="band sec"><div class="wrap">
+ <figure class="shot"><img src="../img/habilidades-capa.webp" width="1400" height="787" alt="Resumo do estudo: 18.345 vagas analisadas em 10 áreas e a habilidade mais pedida em cada uma, como SQL em Dados (74%) e Folha de pagamento em RH (50%)."></figure>
+</div></section>
+
+<section class="band sec" id="explorar"><div class="wrap">
+ <h2>Explore os dados</h2>
+ <div class="dash" id="dash">
+  <p class="lead">Escolha uma área para ver o ranking de habilidades. Para comparar, escolha outra área em "Comparar com": o ranking mostra as duas lado a lado e o quadro "O que muda de uma área para a outra" calcula as maiores diferenças. Clique em uma habilidade para ver as vagas reais que pedem essa habilidade.</p>
+  <div class="filters" id="vh-filtros"></div>
+  <div class="tiles" id="vh-tiles"></div>
+  <div class="dgrid">
+   <div class="dcard"><h4>Habilidades mais pedidas</h4><p class="sub">% das vagas que citam cada habilidade · clique para ver as vagas</p>
+    <div class="seg" id="vh-cats" style="margin-bottom:14px"></div><div class="legend" id="vh-rleg"></div>
+    <div class="bars" id="vh-rank"></div><button type="button" class="dbtn" id="vh-mais" style="margin-top:12px"></button></div>
+   <div style="display:grid;gap:16px;align-content:start;min-width:0">
+    <div class="dcard"><h4>Onde estão as vagas</h4><p class="sub">Estados com mais vagas neste recorte · clique para filtrar</p><div class="bars" id="vh-uf"></div></div>
+    <div class="dcard"><h4>Senioridade</h4><p class="sub">% das vagas do recorte, pelo nível escrito no título</p><div class="bars" id="vh-dist"></div></div>
+   </div>
+   <div class="dcard wide" hidden><h4>O que muda de uma área para a outra</h4><p class="sub" id="vh-gapsub"></p><div class="bars" id="vh-gap"></div></div>
+   <div class="dcard wide" id="vh-det"></div>
+  </div>
+  <p class="note2">Fonte: 18.345 vagas públicas do Indeed Brasil, ago–nov/2026. Os links levam ao anúncio original e podem ter expirado. Dados e código no <a href="https://github.com/GabrielLeo12/habilidades-vagas-brasil" target="_blank" rel="noopener">GitHub</a>.</p>
+ </div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+ <h2>O que eu descobri</h2>
+
+ <div class="finding">
+  <div>
+   <p class="n">1 · O pódio de cada área</p>
+   <h3>Cada profissão tem uma habilidade que quase vira obrigatória</h3>
+   <p>Em Dados, <strong>SQL aparece em 74% das vagas</strong>. Em RH, <strong>folha de pagamento em 50%</strong>. Em Finanças, <strong>conciliações em 57%</strong>. Em Vendas, <strong>CRM em 36%</strong>.</p>
+   <p style="margin-top:10px">Na maioria das áreas, o pódio é a mesma fórmula: Excel ou Pacote Office mais a ferramenta própria da área (CRM em vendas, folha em RH, ERP em operações, Figma e Photoshop em design).</p>
+  </div>
+  <figure class="shot portrait"><img src="../img/habilidades-top3.webp" width="900" height="1125" alt="As 3 habilidades mais pedidas em cada uma das 10 áreas, com o percentual de vagas."></figure>
+ </div>
+
+ <div class="finding">
+  <div>
+   <p class="n">2 · O que atravessa as áreas</p>
+   <h3>Excel é o idioma comum; IA já é o segundo</h3>
+   <p>O Excel aparece em <strong>31% de todas as vagas</strong> e passa da metade em Finanças (57%) e Operações (55%). Em Tecnologia, só 6%.</p>
+   <p style="margin-top:10px">A IA aparece em <strong>11% das vagas</strong>, quase o dobro de Python (6%). E quem mais pede não é a área de Dados: é <strong>Produto e design (35%)</strong>, seguida de Dados (33%), Tecnologia (22%) e Marketing (19%).</p>
+  </div>
+  <figure class="shot portrait"><img src="../img/habilidades-mapa.webp" width="900" height="1125" alt="Mapa de calor com 10 habilidades por área e gráfico com o percentual de vagas que pedem IA em cada área."></figure>
+ </div>
+
+ <div class="finding solo">
+  <div>
+   <p class="n">3 · Surpresas</p>
+   <h3>Habilidades que saíram da própria área</h3>
+   <div class="list" style="margin-top:14px">
+    <div class="item"><span class="k">Power BI fora de dados</span><p>17% das vagas de Operações e 12% das de Finanças já pedem Power BI.</p></div>
+    <div class="item"><span class="k">CNH em vendas</span><p>13% das vagas de Vendas pedem carteira de motorista, mais do que pedem inglês (9%).</p></div>
+    <div class="item"><span class="k">CRM além de vendas</span><p>CRM é a habilidade mais citada em Marketing e em Atendimento (24% em cada).</p></div>
+    <div class="item"><span class="k">Inglês menos pedido do que parece</span><p>Só 13% das vagas no geral. Pesa mais em Dados (26%), Tecnologia (24%), Produto e design (20%) e Operações (18%).</p></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+ <h2>As 5 mais pedidas em cada área</h2>
+ <div class="areas">
+  <div class="item"><h3>Dados <small>906 vagas</small></h3><ol><li><b>SQL</b> 74%</li><li><b>Python</b> 60%</li><li><b>Power BI</b> 49%</li><li><b>IA</b> 33%</li><li><b>Excel</b> 29%</li></ol></div>
+  <div class="item"><h3>Tecnologia <small>2.164 vagas</small></h3><ol><li><b>SQL</b> 36%</li><li><b>Git</b> 30%</li><li><b>Inglês</b> 24%</li><li><b>IA</b> 22%</li><li><b>JavaScript / TypeScript</b> 21%</li></ol></div>
+  <div class="item"><h3>Finanças <small>2.874 vagas</small></h3><ol><li><b>Conciliações</b> 57%</li><li><b>Excel</b> 57%</li><li><b>SPED / obrigações fiscais</b> 29%</li><li><b>Sistema ERP</b> 29%</li><li><b>Pacote Office</b> 16%</li></ol></div>
+  <div class="item"><h3>RH <small>1.407 vagas</small></h3><ol><li><b>Folha de pagamento</b> 50%</li><li><b>Excel</b> 39%</li><li><b>Legislação trabalhista</b> 32%</li><li><b>Pacote Office</b> 22%</li><li><b>eSocial</b> 18%</li></ol></div>
+  <div class="item"><h3>Vendas <small>3.305 vagas</small></h3><ol><li><b>CRM</b> 36%</li><li><b>Excel</b> 15%</li><li><b>CNH</b> 13%</li><li><b>Pacote Office</b> 12%</li><li><b>Disponibilidade para viajar</b> 9%</li></ol></div>
+  <div class="item"><h3>Marketing <small>1.879 vagas</small></h3><ol><li><b>CRM</b> 24%</li><li><b>Excel</b> 23%</li><li><b>Canva</b> 19%</li><li><b>IA</b> 19%</li><li><b>Meta Ads</b> 19%</li></ol></div>
+  <div class="item"><h3>Operações e logística <small>2.154 vagas</small></h3><ol><li><b>Excel</b> 55%</li><li><b>Sistema ERP</b> 24%</li><li><b>Pacote Office</b> 20%</li><li><b>Inglês</b> 18%</li><li><b>Power BI</b> 17%</li></ol></div>
+  <div class="item"><h3>Atendimento ao cliente <small>1.233 vagas</small></h3><ol><li><b>CRM</b> 24%</li><li><b>Excel</b> 18%</li><li><b>Pacote Office</b> 15%</li><li><b>Inglês</b> 10%</li><li><b>IA</b> 7%</li></ol></div>
+  <div class="item"><h3>Produto e design <small>742 vagas</small></h3><ol><li><b>IA</b> 35%</li><li><b>Photoshop / Illustrator</b> 33%</li><li><b>Figma</b> 21%</li><li><b>Inglês</b> 20%</li><li><b>Scrum / Ágil</b> 20%</li></ol></div>
+  <div class="item"><h3>Administrativo <small>1.681 vagas</small></h3><ol><li><b>Excel</b> 44%</li><li><b>Pacote Office</b> 31%</li><li><b>Inglês</b> 8%</li><li><b>Conciliações</b> 6%</li><li><b>Sistema ERP</b> 5%</li></ol></div>
+ </div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+ <h2>Como eu fiz</h2>
+ <ol class="steps">
+  <li><div><b>Coleta</b><span>50 buscas no Indeed Brasil, 5 termos por área (por exemplo "analista de RH", "recrutador" e "departamento pessoal" para RH), somadas às coletas dos meus projetos anteriores. Foram 47.071 anúncios coletados.</span></div></li>
+  <li><div><b>Limpeza e classificação</b><span>Tirei os anúncios repetidos (23.152 únicos) e classifiquei cada vaga em uma área pelo título, com regras de prioridade. Ficaram 18.345 vagas das 10 áreas, com descrição e publicadas nos últimos 90 dias.</span></div></li>
+  <li><div><b>Detecção das habilidades</b><span>Cerca de 70 habilidades detectadas por expressões regulares no texto da vaga, sem acento e em minúsculas. Uma habilidade conta quando aparece na descrição, seja como requisito ou como diferencial. IA usa o mesmo método por seções do <a href="ia.html">projeto anterior</a>.</span></div></li>
+  <li><div><b>Validação</b><span>Li amostras de títulos de cada área e de trechos de cada habilidade. A leitura corrigiu, por exemplo, "atendimento ágil" sendo contado como metodologia ágil e o nome da consultoria entre parênteses no título (como "(Navi RH)") jogando vagas de outras áreas para RH.</span></div></li>
+ </ol>
+
+ <p class="note"><strong>Limitações:</strong> uma única fonte (Indeed Brasil) e só vagas ativas no dia da coleta; a área vem do título, que nem sempre reflete o trabalho; a busca por palavras não separa requisito de diferencial (exceto na IA); e as áreas têm tamanhos diferentes, de 742 vagas em Produto e design a 3.305 em Vendas.</p>
+
+ <div class="cta">
+  <a class="btn" href="https://github.com/GabrielLeo12/habilidades-vagas-brasil" target="_blank" rel="noopener">Ver o código no GitHub</a>
+ </div>
+
+ <a class="next" href="ia.html"><span><small>Próximo projeto</small><b>Quantas vagas de dados já pedem conhecimento em IA?</b></span><span aria-hidden="true">→</span></a>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Gabriel Leonardelli · Dados: vagas públicas do Indeed Brasil</div></footer>
+<script src="../dash.js"></script>
+<script>
+{
+ const AREAS=['Dados','Tecnologia','Finanças','RH','Vendas','Marketing','Operações e logística','Atendimento e CS','Produto e design','Administrativo'];
+ const CURTO={'Operações e logística':'Operações','Atendimento e CS':'Atendimento'};
+ const NOMES={'Operações e logística':'Operações e logística','Atendimento e CS':'Atendimento ao cliente'};
+ D.vagas({urls:['../dados/habilidades-1.json','../dados/habilidades-2.json'],
+  cols:{titulo:0,empresa:1,local:2,data:3,link:7,bits:8},
+  main:{key:'area',col:4,label:'Área',def:'Dados',cmpDef:'',values:AREAS,
+   curto:Object.fromEntries(AREAS.map(a=>[a,CURTO[a]||a])),
+   nomes:Object.fromEntries(AREAS.map(a=>[a,NOMES[a]||a]))},
+  filters:[{key:'sen',label:'Senioridade',col:5,kind:'seg',all:'Todas',order:['Estágio','Júnior','Pleno','Sênior','Não informado']},
+           {key:'uf',label:'Estado',col:6,kind:'sel',all:'Todos os estados'}],
+  remoto:r=>r[6]==='Remoto',
+  dist:{col:5,order:['Estágio','Júnior','Pleno','Sênior','Não informado']},
+  extra:r=>r[5],
+  href:r=>String(r[7]).startsWith('http')?r[7]:'https://br.indeed.com/viewjob?jk='+r[7],
+  selDef:'Excel',
+  ids:{root:'dash',filters:'vh-filtros',tiles:'vh-tiles',cats:'vh-cats',rankLeg:'vh-rleg',rank:'vh-rank',mais:'vh-mais',uf:'vh-uf',dist:'vh-dist',gap:'vh-gap',gapSub:'vh-gapsub',det:'vh-det'}});
+}
+</script>
+<script data-goatcounter="https://gabrielleo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
