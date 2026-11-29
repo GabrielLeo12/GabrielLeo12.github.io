@@ -57,7 +57,11 @@ nav a.l:hover{color:var(--ink)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;margin-bottom:20px}
 .head p{color:var(--muted);font-size:15px}
 .head h2{font-size:clamp(36px,4.4vw,54px);font-weight:700;letter-spacing:-.02em}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.pc.big{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.pc.big .img{aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line);display:flex;align-items:center}
+.pc.big .img img{height:auto;object-fit:contain}
+.pc.big h3{font-size:clamp(22px,2vw,28px)}
 .pc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
 .pc:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 22px 44px -28px rgba(0,0,0,.45)}
 .pc .img{aspect-ratio:16/9;background:#fbfaf7;border-bottom:1px solid var(--line);overflow:hidden}
@@ -86,10 +90,11 @@ nav a.l:hover{color:var(--ink)}
 .clist a small{font-weight:400;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
 .clist a:hover{border-color:var(--ink)}
 footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-@media(max-width:1180px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:1180px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pc.big{display:flex}.pc.big .img{border-right:0;border-bottom:1px solid var(--line)}}
 @media(max-width:900px){.contact .wrap,.mgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
  .grid{grid-template-columns:minmax(0,1fr)}
+ .pc.big{grid-column:auto}
  .chips{display:none}
  nav .wrap{gap:4px 16px}
  nav a.l{font-size:14px}
@@ -132,6 +137,21 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:13p
   <p>Clique em um projeto para ver a análise completa, com gráficos e explicações.</p>
  </div>
  <div class="grid">
+
+  <a class="pc big" href="projetos/habilidades.html" style="--c:light-dark(#0e7c86,#3fc1c9)">
+   <div class="img"><img src="img/habilidades-capa.webp" width="1400" height="787" alt="Resumo: 18.345 vagas em 10 áreas e a habilidade mais pedida em cada uma."></div>
+   <div class="body">
+    <span class="tag">10 áreas · Python<i class="new">Novo</i></span>
+    <h3>Quais habilidades as empresas mais pedem em cada área?</h3>
+    <p class="q">18.345 vagas do Indeed Brasil em Dados, Tecnologia, Finanças, RH, Vendas, Marketing, Operações, Atendimento, Produto e design e Administrativo.</p>
+    <div class="nums">
+     <div><b>31%</b><span>das vagas pedem Excel</span></div>
+     <div><b>11% × 6%</b><span>IA já supera Python</span></div>
+     <div><b>35%</b><span>Produto e design pede IA</span></div>
+    </div>
+    <span class="go">Ver projeto →</span>
+   </div>
+  </a>
 
   <a class="pc" href="projetos/ia.html" style="--c:var(--violet)">
    <div class="img"><img src="img/ia-capa.webp" width="1400" height="787" alt="Resumo: 1 em cada 3 vagas de dados pede conhecimento em IA."></div>

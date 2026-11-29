@@ -146,7 +146,7 @@ D.vagas = function (cfg) {
     box.innerHTML = `<h4>${esc(sk.nome)}: ${num(com.length)} vagas (${pct(com.length / vs.length * 100)} do recorte)</h4>
       <p class="sub">Quem pede ${esc(sk.nome)} costuma pedir também:</p><div class="bars" id="vd-co"></div>
       <div class="jobs-head"><h4>Vagas que pedem ${esc(sk.nome)}</h4><span class="sub" style="margin:0">mais recentes primeiro · os links abrem a vaga no Indeed</span></div>
-      <div class="jobs"><ul>${lista.slice(0, mostrar).map(r => `<li><a href="${esc(r[C.link])}" target="_blank" rel="noopener">${esc(r[C.titulo])}</a><span class="dt">${esc(String(r[C.data]).split('-').reverse().join('/'))}</span><span class="meta2">${esc(r[C.empresa])} · ${esc(r[C.local])}${cfg.extra ? ' · ' + esc(cfg.extra(r)) : ''}</span></li>`).join('')}</ul></div>
+      <div class="jobs"><ul>${lista.slice(0, mostrar).map(r => `<li><a href="${esc(cfg.href ? cfg.href(r) : r[C.link])}" target="_blank" rel="noopener">${esc(r[C.titulo])}</a><span class="dt">${esc(String(r[C.data]).split('-').reverse().join('/'))}</span><span class="meta2">${esc(r[C.empresa])} · ${esc(r[C.local])}${cfg.extra ? ' · ' + esc(cfg.extra(r)) : ''}</span></li>`).join('')}</ul></div>
       ${lista.length > mostrar ? `<button type="button" class="dbtn" id="vd-mais" style="margin-top:12px">Mostrar mais vagas (${lista.length - mostrar} restantes)</button>` : ''}`;
     D.bars($('vd-co'), co.map(x => ({lab: x.s.nome, key: x.i, v: x.v})), {max: 100, click: true});
     $('vd-co').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { sel = +b.dataset.k; mostrar = 8; draw(); } };
@@ -162,5 +162,5 @@ D.vagas = function (cfg) {
   if ($(cfg.ids.gap)) $(cfg.ids.gap).onclick = $(cfg.ids.rank).onclick;
   $(cfg.ids.uf).onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; st.uf = st.uf === b.dataset.k ? 'Todos' : b.dataset.k; $('vf-uf').value = st.uf; draw(); };
   $(cfg.ids.mais).onclick = () => { verTodas = !verTodas; draw(); };
-  D.load(cfg.url).then(j => { data = j; sel = cfg.selDef != null ? data.skills.findIndex(s => s.nome === cfg.selDef) : null; montarFiltros(); draw(); }).catch(e => { console.error(e); D.fail($(cfg.ids.root)); });
+  (cfg.urls ? Promise.all(cfg.urls.map(D.load)).then(js => ({skills: js[0].skills, vagas: js.flatMap(x => x.vagas)})) : D.load(cfg.url)).then(j => { data = j; sel = cfg.selDef != null ? data.skills.findIndex(s => s.nome === cfg.selDef) : null; montarFiltros(); draw(); }).catch(e => { console.error(e); D.fail($(cfg.ids.root)); });
 };
